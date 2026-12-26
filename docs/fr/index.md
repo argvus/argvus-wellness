@@ -91,6 +91,12 @@ Lancée hors d’un terminal, par exemple depuis le menu des applications, elle 
 
 Lorsque **Attendre pendant « Ne pas déranger »** est activé (par défaut), les rappels attendent tant que le mode « Ne pas déranger » est actif. ARGVUS Wellness ne détecte ce mode que dans Dunst. Avec un autre serveur de notifications, il considère que le mode « Ne pas déranger » est désactivé.
 
+## Icône de la barre des tâches
+
+L’icône de la barre des tâches est désactivée par défaut. Activez-la dans Control Center → Apparence → Barre des tâches → Icônes → Modules optionnels → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). L’option n’apparaît que si le paquet optionnel `argvus-wellness` est installé.
+
+L’icône prend ses couleurs du thème : normale pendant le fonctionnement des rappels, couleur d’accent lorsqu’un rappel est affiché, couleur de pause en pause et couleur atténuée lorsque le service est arrêté. Son info-bulle affiche le prochain rappel et son heure, le rappel affiché (ou l’état de pause ou d’arrêt) et l’eau du jour. Le clic gauche ouvre ARGVUS Wellness dans l’interface choisie. Le clic droit met en pause ou reprend les rappels, et démarre le service s’il est arrêté. Lire l’état pour l’icône ne démarre jamais le service.
+
 ## Lancer avec la session
 
 Le démarrage automatique est désactivé par défaut. La première fois qu’une interface s’ouvre, elle demande : **Lancer les rappels avec votre session ?** Choisissez **Pas maintenant** pour le garder désactivé.
@@ -128,11 +134,11 @@ Les durées s’écrivent par exemple `90s`, `25m` ou `1h30m`. La plus longue es
 
 | Commande | Rôle |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Minuteurs et eau du jour. Ne démarre pas le service. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Minuteurs et eau du jour. Ne démarre pas le service. Avec `--taskbar`, une ligne JSON avec `text`, `tooltip` et `class` (`running`, `reminder`, `paused` ou `stopped`) pour l’icône de la barre des tâches ; ne se combine pas avec `--json`. |
 | `argvus-wellness done` | Marque le rappel affiché comme fait. Pour l’eau, enregistre un verre. |
 | `argvus-wellness snooze [--duration DURÉE]` | Réaffiche plus tard le rappel affiché. Sans durée, le délai configuré. |
 | `argvus-wellness skip` | Ignore le rappel affiché. |
-| `argvus-wellness pause [--duration DURÉE]` | Arrête les rappels jusqu’à `resume`, ou pendant une durée. |
+| `argvus-wellness pause [--duration DURÉE \| --toggle]` | Arrête les rappels jusqu’à `resume`, ou pendant une durée. Avec `--toggle`, met en pause les rappels en cours ou les reprend s’ils sont en pause ; un service arrêté est seulement démarré, avec les rappels actifs. Ne se combine pas avec `--duration`. |
 | `argvus-wellness resume` | Reprend après une pause. |
 | `argvus-wellness break start eye\|movement` | Commence une pause maintenant. |
 | `argvus-wellness hydration add [ML]` | Enregistre de l’eau. Sans quantité, un verre. |

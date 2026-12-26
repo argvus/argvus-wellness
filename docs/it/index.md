@@ -91,6 +91,12 @@ Se viene avviata fuori da un terminale, per esempio dal menu delle applicazioni,
 
 Con **Attendi durante non disturbare** attivo (predefinito), i promemoria attendono finché la modalità non disturbare è attiva. ARGVUS Wellness riconosce la modalità non disturbare solo in Dunst. Con un altro server di notifiche, presume che la modalità non disturbare sia disattivata.
 
+## Icona della barra delle applicazioni
+
+L’icona della barra è disattivata per impostazione predefinita. Attivala in Control Center → Aspetto → Barra delle applicazioni → Icone → Moduli opzionali → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). L’opzione compare solo se è installato il pacchetto opzionale `argvus-wellness`.
+
+L’icona usa i colori del tema: normale mentre i promemoria sono attivi, colore di accento mentre un promemoria è sullo schermo, colore della pausa in pausa e colore attenuato quando il servizio è fermo. Il suggerimento mostra il prossimo promemoria e il suo orario, il promemoria sullo schermo (o lo stato di pausa o arresto) e l’acqua di oggi. Il clic sinistro apre ARGVUS Wellness nell’interfaccia scelta. Il clic destro mette in pausa o riprende i promemoria e avvia il servizio se è fermo. Leggere lo stato per l’icona non avvia mai il servizio.
+
 ## Avvia con la sessione
 
 L’avvio automatico è disattivato per impostazione predefinita. La prima volta che si apre un’interfaccia chiede: **Avviare i promemoria con la sessione?** Scegli **Non ora** per lasciarlo disattivato.
@@ -128,11 +134,11 @@ Le durate si scrivono per esempio `90s`, `25m` o `1h30m`. La più lunga è di 24
 
 | Comando | Scopo |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Timer e acqua di oggi. Non avvia il servizio. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Timer e acqua di oggi. Non avvia il servizio. Con `--taskbar`, una riga JSON con `text`, `tooltip` e `class` (`running`, `reminder`, `paused` o `stopped`) per l’icona della barra; non si combina con `--json`. |
 | `argvus-wellness done` | Segna come fatto il promemoria sullo schermo. Per l’acqua, registra un bicchiere. |
 | `argvus-wellness snooze [--duration DURATA]` | Ripropone più tardi il promemoria sullo schermo. Senza durata, usa il ritardo configurato. |
 | `argvus-wellness skip` | Salta il promemoria sullo schermo. |
-| `argvus-wellness pause [--duration DURATA]` | Ferma i promemoria fino a `resume`, o per un periodo. |
+| `argvus-wellness pause [--duration DURATA \| --toggle]` | Ferma i promemoria fino a `resume`, o per un periodo. Con `--toggle`, mette in pausa i promemoria attivi o li riprende se sono in pausa; un servizio fermo viene solo avviato, con i promemoria attivi. Non si combina con `--duration`. |
 | `argvus-wellness resume` | Riprende dopo una pausa. |
 | `argvus-wellness break start eye\|movement` | Avvia subito una pausa. |
 | `argvus-wellness hydration add [ML]` | Registra acqua. Senza quantità, un bicchiere. |

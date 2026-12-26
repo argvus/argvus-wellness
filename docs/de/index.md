@@ -91,6 +91,12 @@ Startet sie außerhalb eines Terminals, zum Beispiel aus dem Anwendungsmenü, ö
 
 Ist **Bei „Nicht stören“ warten** eingeschaltet (Standard), warten Erinnerungen, solange „Nicht stören“ aktiv ist. ARGVUS Wellness erkennt „Nicht stören“ nur bei Dunst. Mit einem anderen Benachrichtigungsserver nimmt es an, dass „Nicht stören“ aus ist.
 
+## Taskleistensymbol
+
+Das Taskleistensymbol ist standardmäßig ausgeblendet. Aktiviere es unter Control Center → Erscheinungsbild → Taskleiste → Symbole → Optionale Module → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). Die Option erscheint nur, wenn das optionale Paket `argvus-wellness` installiert ist.
+
+Das Symbol übernimmt seine Farben vom Theme: normal, solange Erinnerungen laufen, Akzentfarbe, während eine Erinnerung angezeigt wird, die Pausenfarbe bei Pause und gedämpft, wenn der Dienst gestoppt ist. Der Tooltip zeigt die nächste Erinnerung mit Uhrzeit, die Erinnerung auf dem Bildschirm (oder dass Erinnerungen pausiert oder gestoppt sind) und das Wasser von heute. Linksklick öffnet ARGVUS Wellness in der gewählten Oberfläche. Rechtsklick pausiert oder setzt die Erinnerungen fort und startet den Dienst, wenn er gestoppt ist. Das Lesen des Status für das Symbol startet den Dienst nie.
+
 ## Mit der Sitzung starten
 
 Der Autostart ist standardmäßig aus. Beim ersten Öffnen einer Oberfläche fragt sie: **Erinnerungen mit deiner Sitzung starten?** Wähle **Nicht jetzt**, um ihn aus zu lassen.
@@ -128,11 +134,11 @@ Dauern schreibst du zum Beispiel als `90s`, `25m` oder `1h30m`. Die längste ist
 
 | Befehl | Zweck |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Timer und Wasser von heute. Startet den Dienst nicht. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Timer und Wasser von heute. Startet den Dienst nicht. Mit `--taskbar` eine JSON-Zeile mit `text`, `tooltip` und `class` (`running`, `reminder`, `paused` oder `stopped`) für das Taskleistensymbol; nicht zusammen mit `--json` verwendbar. |
 | `argvus-wellness done` | Die Erinnerung auf dem Bildschirm als erledigt markieren. Bei Wasser wird ein Glas erfasst. |
 | `argvus-wellness snooze [--duration ZEIT]` | Die Erinnerung auf dem Bildschirm später wieder anzeigen. Ohne Dauer gilt die eingestellte Verzögerung. |
 | `argvus-wellness skip` | Die Erinnerung auf dem Bildschirm überspringen. |
-| `argvus-wellness pause [--duration ZEIT]` | Alle Erinnerungen anhalten, bis `resume` oder für eine Zeit. |
+| `argvus-wellness pause [--duration ZEIT \| --toggle]` | Alle Erinnerungen anhalten, bis `resume` oder für eine Zeit. Mit `--toggle` laufende Erinnerungen anhalten oder pausierte fortsetzen; ein gestoppter Dienst wird nur mit laufenden Erinnerungen gestartet. Nicht zusammen mit `--duration` verwendbar. |
 | `argvus-wellness resume` | Nach einer Pause fortsetzen. |
 | `argvus-wellness break start eye\|movement` | Jetzt eine Pause starten. |
 | `argvus-wellness hydration add [ML]` | Wasser erfassen. Ohne Menge ein Glas. |

@@ -91,6 +91,12 @@ Saat dijalankan di luar terminal, misalnya dari menu aplikasi, antarmuka ini ter
 
 Saat **Tunggu saat jangan ganggu** aktif (bawaan), pengingat menunggu selama mode jangan ganggu menyala. ARGVUS Wellness hanya mendeteksi mode jangan ganggu di Dunst. Dengan server notifikasi lain, ia menganggap mode itu mati.
 
+## Ikon bilah tugas
+
+Ikon bilah tugas nonaktif secara default. Aktifkan di Control Center → Penampilan → Bilah Tugas → Ikon → Modul opsional → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). Opsi ini hanya muncul jika paket opsional `argvus-wellness` terpasang.
+
+Ikon mengambil warna dari tema: normal saat pengingat berjalan, aksen saat ada pengingat di layar, warna jeda saat dijeda, dan redup saat layanan berhenti. Tooltip menampilkan pengingat berikutnya beserta waktunya, pengingat di layar (atau status jeda atau berhenti), dan air hari ini. Klik kiri membuka ARGVUS Wellness di antarmuka yang dipilih. Klik kanan menjeda atau melanjutkan pengingat, dan memulai layanan jika sedang berhenti. Membaca status untuk ikon tidak pernah memulai layanan.
+
 ## Mulai bersama sesi
 
 Mulai otomatis mati secara bawaan. Saat antarmuka pertama kali dibuka, ia bertanya: **Mulai pengingat bersama sesi Anda?** Pilih **Jangan sekarang** untuk membiarkannya mati.
@@ -128,11 +134,11 @@ Durasi ditulis misalnya `90s`, `25m`, atau `1h30m`. Yang terpanjang 24 jam. `--d
 
 | Perintah | Fungsi |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Pewaktu dan air hari ini. Tidak menjalankan layanan. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Pewaktu dan air hari ini. Tidak menjalankan layanan. Dengan `--taskbar`, satu baris JSON dengan `text`, `tooltip` dan `class` (`running`, `reminder`, `paused` atau `stopped`) untuk ikon bilah tugas; tidak dapat digabung dengan `--json`. |
 | `argvus-wellness done` | Menandai pengingat di layar sebagai selesai. Untuk air, mencatat satu gelas. |
 | `argvus-wellness snooze [--duration WAKTU]` | Menampilkan kembali pengingat di layar nanti. Tanpa durasi, memakai penundaan yang diatur. |
 | `argvus-wellness skip` | Melewati pengingat di layar. |
-| `argvus-wellness pause [--duration WAKTU]` | Menghentikan pengingat sampai `resume`, atau selama waktu tertentu. |
+| `argvus-wellness pause [--duration WAKTU \| --toggle]` | Menghentikan pengingat sampai `resume`, atau selama waktu tertentu. Dengan `--toggle`, menjeda pengingat yang berjalan atau melanjutkannya jika dijeda; layanan yang berhenti hanya dimulai, dengan pengingat berjalan. Tidak dapat digabung dengan `--duration`. |
 | `argvus-wellness resume` | Melanjutkan setelah jeda. |
 | `argvus-wellness break start eye\|movement` | Memulai istirahat sekarang. |
 | `argvus-wellness hydration add [ML]` | Mencatat air. Tanpa jumlah, satu gelas. |

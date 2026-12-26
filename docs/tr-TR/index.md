@@ -91,6 +91,12 @@ Bayrak olmadan `argvus-wellness`, arayüzü şu sırayla seçer:
 
 **Rahatsız etme sırasında bekle** açıkken (varsayılan), rahatsız etme modu açık olduğu sürece hatırlatmalar beklemede kalır. ARGVUS Wellness rahatsız etme modunu yalnızca Dunst'ta algılar. Başka bir bildirim sunucusu kullanılıyorsa bu modun kapalı olduğunu varsayar.
 
+## Taskbar simgesi
+
+Taskbar simgesi varsayılan olarak kapalıdır. Control Center → Görünüm görünümü → Taskbar → Icons → Seçmeli modüller → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`) yolunda açabilirsiniz. Bu seçenek yalnızca isteğe bağlı `argvus-wellness` paketi kuruluysa görünür.
+
+Simge renklerini temadan alır: hatırlatıcılar çalışırken normal, ekranda hatırlatıcı varken vurgu, duraklatıldığında duraklatma rengi ve hizmet durduğunda soluk renk. İpucu, sonraki hatırlatıcıyı ve saatini, ekrandaki hatırlatıcıyı (ya da duraklatıldığını veya durdurulduğunu) ve bugünkü su miktarını gösterir. Sol tıklama seçilen arayüzde ARGVUS Wellness'ı açar. Sağ tıklama hatırlatıcıları duraklatır veya sürdürür; hizmet durmuşsa başlatır. Simge için durumu okumak hizmeti hiçbir zaman başlatmaz.
+
 ## Oturumla birlikte başlat
 
 Otomatik başlatma varsayılan olarak kapalıdır. Bir arayüz ilk kez açıldığında **Hatırlatmalar oturumunuzla birlikte başlasın mı?** diye sorar. Kapalı tutmak için **Şimdi değil** seçeneğini seçin.
@@ -128,11 +134,11 @@ Süreler şöyle yazılır: `90s`, `25m` veya `1h30m`. En uzunu 24 saattir. `--d
 
 | Komut | Amaç |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Bugünün zamanlayıcıları ve suyu. Hizmeti başlatmaz. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Bugünün zamanlayıcıları ve suyu. Hizmeti başlatmaz. `--taskbar` ile taskbar simgesi için `text`, `tooltip` ve `class` (`running`, `reminder`, `paused` veya `stopped`) içeren tek satır JSON çıktısı verir; `--json` ile birlikte kullanılamaz. |
 | `argvus-wellness done` | Ekrandaki hatırlatmayı tamamlandı olarak işaretler. Su için bir bardak kaydeder. |
 | `argvus-wellness snooze [--duration SÜRE]` | Ekrandaki hatırlatmayı daha sonra yeniden gösterir. Süre yoksa ayarlanan gecikmeyi kullanır. |
 | `argvus-wellness skip` | Ekrandaki hatırlatmayı atlar. |
-| `argvus-wellness pause [--duration SÜRE]` | `resume` komutuna kadar veya bir süre için hatırlatmaları durdurur. |
+| `argvus-wellness pause [--duration SÜRE \| --toggle]` | `resume` komutuna kadar veya bir süre için hatırlatmaları durdurur. `--toggle` ile çalışan hatırlatmaları duraklatır, duraklatılmışsa sürdürür; durmuş hizmet yalnızca başlatılır ve hatırlatmalar açık olur. `--duration` ile birlikte kullanılamaz. |
 | `argvus-wellness resume` | Duraklatmadan sonra devam eder. |
 | `argvus-wellness break start eye\|movement` | Şimdi bir mola başlatır. |
 | `argvus-wellness hydration add [ML]` | Su kaydeder. Miktar verilmezse bir bardak. |

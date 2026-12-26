@@ -91,6 +91,12 @@ argvus-wellness status     # 今日のタイマーと水分量
 
 **通知オフ中は待つ** がオン（既定）のとき、通知オフのモードが有効な間はリマインダーが待機します。ARGVUS Wellness が通知オフのモードを検出するのは Dunst だけです。別の通知サーバーを使う場合は、通知オフのモードは無効だと見なします。
 
+## タスクバーのアイコン
+
+タスクバーのアイコンは既定では無効です。Control Center → 外観 → タスクバー → アイコン → オプションモジュール → ARGVUS Wellness（`/taskbar/icons/wellness_enabled`）で有効にします。この項目は、オプションパッケージ `argvus-wellness` がインストールされている場合のみ表示されます。
+
+アイコンの色はテーマから取得されます。実行中は通常の色、画面にリマインダーが出ている間はアクセントカラー、一時停止中は一時停止の色、サービス停止中は控えめな色です。ツールチップには次のリマインダーとその時刻、画面上のリマインダー（または一時停止・停止の状態）、今日の水分量が表示されます。左クリックで選択したインターフェースの ARGVUS Wellness を開きます。右クリックでリマインダーを一時停止または再開し、サービスが停止中なら開始します。アイコンのために状態を読み取ってもサービスは開始されません。
+
 ## セッションと一緒に開始
 
 自動開始は既定で無効です。インターフェースを初めて開くと、「セッションと一緒にリマインダーを開始しますか？」と尋ねられます。無効のままにするには **今はしない** を選んでください。
@@ -128,11 +134,11 @@ argvus-wellness status     # 今日のタイマーと水分量
 
 | コマンド | 目的 |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | 今日のタイマーと水分量。サービスは起動しません。 |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | 今日のタイマーと水分量。サービスは起動しません。`--taskbar` を指定すると、タスクバーのアイコン用に `text`、`tooltip`、`class`（`running`、`reminder`、`paused`、`stopped`）を含む JSON を 1 行出力します。`--json` とは併用できません。 |
 | `argvus-wellness done` | 画面のリマインダーを完了にします。水分の場合は 1 杯を記録します。 |
 | `argvus-wellness snooze [--duration 期間]` | 画面のリマインダーを後で再表示します。期間を省略すると、設定された遅延を使います。 |
 | `argvus-wellness skip` | 画面のリマインダーをスキップします。 |
-| `argvus-wellness pause [--duration 期間]` | `resume` まで、または指定した期間、リマインダーを止めます。 |
+| `argvus-wellness pause [--duration 期間 \| --toggle]` | `resume` まで、または指定した期間、リマインダーを止めます。`--toggle` では、実行中のリマインダーを止め、一時停止中なら再開します。停止中のサービスは、リマインダー有効の状態で開始されるだけです。`--duration` とは併用できません。 |
 | `argvus-wellness resume` | 一時停止の後に再開します。 |
 | `argvus-wellness break start eye\|movement` | 今すぐ休憩を開始します。 |
 | `argvus-wellness hydration add [ML]` | 水分を記録します。量を省略すると 1 杯です。 |

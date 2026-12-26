@@ -91,6 +91,12 @@ Khi được mở bên ngoài terminal, chẳng hạn từ menu ứng dụng, n�
 
 Khi **Chờ khi đang không làm phiền** được bật (mặc định), lời nhắc sẽ chờ trong lúc chế độ không làm phiền đang bật. ARGVUS Wellness chỉ nhận biết chế độ này trong Dunst. Với máy chủ thông báo khác, nó giả định chế độ này đang tắt.
 
+## Biểu tượng thanh tác vụ
+
+Biểu tượng thanh tác vụ tắt theo mặc định. Bật tại Control Center → Diện mạo → Thanh tác vụ → Biểu tượng → Mô- đun tùy chọn → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). Tùy chọn này chỉ hiện khi đã cài gói tùy chọn `argvus-wellness`.
+
+Biểu tượng lấy màu từ chủ đề: màu thường khi nhắc nhở đang chạy, màu nhấn khi có nhắc nhở trên màn hình, màu tạm dừng khi tạm dừng, và màu nhạt khi dịch vụ đã dừng. Chú thích hiển thị nhắc nhở kế tiếp và thời gian, nhắc nhở trên màn hình (hoặc trạng thái tạm dừng hay đã dừng), và lượng nước hôm nay. Nhấp chuột trái để mở ARGVUS Wellness trong giao diện đã chọn. Nhấp chuột phải để tạm dừng hoặc tiếp tục nhắc nhở, và khởi động dịch vụ nếu đang dừng. Việc đọc trạng thái cho biểu tượng không bao giờ khởi động dịch vụ.
+
 ## Khởi động cùng phiên
 
 Tự động khởi động mặc định là tắt. Lần đầu tiên một giao diện mở, nó hỏi: **Khởi động lời nhắc cùng phiên của bạn?** Chọn **Để sau** để giữ nó tắt.
@@ -128,11 +134,11 @@ Thời lượng được viết như `90s`, `25m` hoặc `1h30m`. Thời lượn
 
 | Lệnh | Mục đích |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Bộ hẹn giờ và lượng nước hôm nay. Không khởi động dịch vụ. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Bộ hẹn giờ và lượng nước hôm nay. Không khởi động dịch vụ. Với `--taskbar`, in một dòng JSON gồm `text`, `tooltip` và `class` (`running`, `reminder`, `paused` hoặc `stopped`) cho biểu tượng thanh tác vụ; không dùng chung với `--json`. |
 | `argvus-wellness done` | Đánh dấu lời nhắc trên màn hình là đã xong. Với nước, ghi nhận một cốc. |
 | `argvus-wellness snooze [--duration THỜI_LƯỢNG]` | Hiển thị lại lời nhắc trên màn hình sau. Không có thời lượng thì dùng độ trễ đã cài đặt. |
 | `argvus-wellness skip` | Bỏ qua lời nhắc trên màn hình. |
-| `argvus-wellness pause [--duration THỜI_LƯỢNG]` | Dừng lời nhắc cho đến khi `resume`, hoặc trong một khoảng thời gian. |
+| `argvus-wellness pause [--duration THỜI_LƯỢNG \| --toggle]` | Dừng lời nhắc cho đến khi `resume`, hoặc trong một khoảng thời gian. Với `--toggle`, tạm dừng lời nhắc đang chạy hoặc tiếp tục nếu đang tạm dừng; dịch vụ đã dừng chỉ được khởi động, với lời nhắc đang bật. Không dùng chung với `--duration`. |
 | `argvus-wellness resume` | Tiếp tục sau khi tạm dừng. |
 | `argvus-wellness break start eye\|movement` | Bắt đầu thời gian nghỉ ngay bây giờ. |
 | `argvus-wellness hydration add [ML]` | Ghi nhận lượng nước. Không có lượng thì ghi một cốc. |

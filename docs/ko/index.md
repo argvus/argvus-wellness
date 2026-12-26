@@ -91,6 +91,12 @@ argvus-wellness status     # 오늘의 타이머와 물 섭취량
 
 **방해 금지 중에는 대기**가 켜져 있으면(기본값), 방해 금지 모드가 켜져 있는 동안 알림은 기다립니다. ARGVUS Wellness는 Dunst에서만 방해 금지 모드를 감지합니다. 다른 알림 서버를 쓰면 방해 금지 모드가 꺼져 있다고 가정합니다.
 
+## 작업 표시줄 아이콘
+
+작업 표시줄 아이콘은 기본적으로 꺼져 있습니다. Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모듈 → ARGVUS Wellness(`/taskbar/icons/wellness_enabled`)에서 켤 수 있습니다. 이 옵션은 선택 패키지 `argvus-wellness`가 설치된 경우에만 나타납니다.
+
+아이콘 색은 테마에서 가져옵니다. 알림이 실행 중이면 일반 색, 화면에 알림이 떠 있으면 강조 색, 일시 중지 중이면 일시 중지 색, 서비스가 중지되어 있으면 흐린 색입니다. 툴팁에는 다음 알림과 시간, 화면의 알림(또는 일시 중지나 중지 상태), 오늘의 물 섭취량이 표시됩니다. 왼쪽 클릭은 선택한 인터페이스에서 ARGVUS Wellness를 엽니다. 오른쪽 클릭은 알림을 일시 중지하거나 다시 시작하며, 서비스가 중지되어 있으면 서비스를 시작합니다. 아이콘이 상태를 읽어도 서비스는 시작되지 않습니다.
+
 ## 세션과 함께 시작
 
 자동 시작은 기본적으로 꺼져 있습니다. 인터페이스를 처음 열면 **세션과 함께 알림을 시작할까요?**라고 묻습니다. 꺼 두려면 **나중에**를 선택하세요.
@@ -128,11 +134,11 @@ argvus-wellness status     # 오늘의 타이머와 물 섭취량
 
 | 명령 | 용도 |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | 오늘의 타이머와 물 섭취량. 서비스를 시작하지 않습니다. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | 오늘의 타이머와 물 섭취량. 서비스를 시작하지 않습니다. `--taskbar`를 지정하면 작업 표시줄 아이콘용 `text`, `tooltip`, `class`(`running`, `reminder`, `paused`, `stopped`)가 담긴 JSON 한 줄을 출력합니다. `--json`과 함께 쓸 수 없습니다. |
 | `argvus-wellness done` | 화면의 알림을 완료로 표시합니다. 물이면 한 잔을 기록합니다. |
 | `argvus-wellness snooze [--duration 기간]` | 화면의 알림을 나중에 다시 보여 줍니다. 기간이 없으면 설정된 지연 시간을 사용합니다. |
 | `argvus-wellness skip` | 화면의 알림을 건너뜁니다. |
-| `argvus-wellness pause [--duration 기간]` | `resume`할 때까지, 또는 지정한 시간 동안 알림을 멈춥니다. |
+| `argvus-wellness pause [--duration 기간 \| --toggle]` | `resume`할 때까지, 또는 지정한 시간 동안 알림을 멈춥니다. `--toggle`을 지정하면 실행 중인 알림은 멈추고, 일시 중지 중이면 다시 시작합니다. 중지된 서비스는 알림이 켜진 상태로 시작만 합니다. `--duration`과 함께 쓸 수 없습니다. |
 | `argvus-wellness resume` | 일시 중지 후 재개합니다. |
 | `argvus-wellness break start eye\|movement` | 지금 휴식을 시작합니다. |
 | `argvus-wellness hydration add [ML]` | 물을 기록합니다. 양을 주지 않으면 한 잔입니다. |

@@ -91,6 +91,12 @@ When it starts outside a terminal, for example from the application menu, it ope
 
 When **Wait during do not disturb** is on (the default), reminders wait while do not disturb is on. ARGVUS Wellness detects do not disturb only in Dunst. With another notification server, it assumes that do not disturb is off.
 
+## Taskbar icon
+
+The taskbar icon is off by default. Enable it under Control Center → Appearance → Taskbar → Icons → Optional modules → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). The option appears only when the optional `argvus-wellness` package is installed.
+
+The icon takes its colours from the theme: normal while reminders run, accent while a reminder is on screen, the paused colour while paused, and muted while the service is stopped. Its tooltip shows the next reminder and its time, the reminder on screen (or that reminders are paused or stopped), and the water of today. Left-click opens ARGVUS Wellness in the interface you chose. Right-click pauses or resumes the reminders, and starts the service when it is stopped. Reading the status for the icon never starts the service.
+
 ## Start with the session
 
 Autostart is off by default. The first time an interface opens, it asks **Start the reminders with your session?**. Choose **Not now** to keep it off.
@@ -128,11 +134,11 @@ Durations are written such as `90s`, `25m` or `1h30m`. The longest is 24 hours. 
 
 | Command | Purpose |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Timers and water of today. It does not start the service. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Timers and water of today. With `--taskbar`, one JSON line with `text`, `tooltip` and `class` (`running`, `reminder`, `paused` or `stopped`) for the taskbar icon; it cannot be combined with `--json`. It does not start the service. |
 | `argvus-wellness done` | Mark the reminder on screen as done. For water, records one glass. |
 | `argvus-wellness snooze [--duration TIME]` | Bring the reminder on screen back later. Without a duration, the configured delay. |
 | `argvus-wellness skip` | Skip the reminder on screen. |
-| `argvus-wellness pause [--duration TIME]` | Stop reminders until `resume`, or for a time. |
+| `argvus-wellness pause [--duration TIME \| --toggle]` | Stop reminders until `resume`, or for a time. With `--toggle`, pause running reminders, or resume them when paused; a stopped service is only started, with reminders running. It cannot be combined with `--duration`. |
 | `argvus-wellness resume` | Continue after a pause. |
 | `argvus-wellness break start eye\|movement` | Start a break now. |
 | `argvus-wellness hydration add [ML]` | Record water. Without an amount, one glass. |

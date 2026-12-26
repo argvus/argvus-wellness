@@ -91,6 +91,12 @@ Cuando se inicia fuera de una terminal, por ejemplo desde el menú de aplicacion
 
 Cuando **Esperar durante no molestar** está activado (por defecto), los recordatorios esperan mientras el modo no molestar está activo. ARGVUS Wellness solo detecta el modo no molestar en Dunst. Con otro servidor de notificaciones, supone que el modo no molestar está desactivado.
 
+## Icono en la barra de tareas
+
+El icono de la barra de tareas está desactivado de forma predeterminada. Actívalo en Control Center → Apariencia → Barra de tareas → Iconos → Módulos opcionales → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). La opción solo aparece si está instalado el paquete opcional `argvus-wellness`.
+
+El icono toma sus colores del tema: normal mientras los recordatorios funcionan, acento mientras hay un recordatorio en pantalla, el color de pausa cuando están en pausa y un color apagado cuando el servicio está detenido. Su información emergente muestra el siguiente recordatorio y su hora, el recordatorio en pantalla (o que están en pausa o detenidos) y el agua de hoy. El clic izquierdo abre ARGVUS Wellness en la interfaz que elijas. El clic derecho pausa o reanuda los recordatorios e inicia el servicio si estaba detenido. Leer el estado para el icono nunca inicia el servicio.
+
 ## Iniciar con la sesión
 
 El inicio automático está desactivado por defecto. La primera vez que se abre una interfaz, pregunta **¿Iniciar los recordatorios con tu sesión?**. Elige **Ahora no** para mantenerlo desactivado.
@@ -128,11 +134,11 @@ Las duraciones se escriben, por ejemplo, como `90s`, `25m` o `1h30m`. La más la
 
 | Comando | Propósito |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Temporizadores y agua de hoy. No inicia el servicio. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Temporizadores y agua de hoy. No inicia el servicio. Con `--taskbar`, una línea JSON con `text`, `tooltip` y `class` (`running`, `reminder`, `paused` o `stopped`) para el icono de la barra de tareas; no se puede combinar con `--json`. |
 | `argvus-wellness done` | Marca como hecho el recordatorio en pantalla. En el caso del agua, registra un vaso. |
 | `argvus-wellness snooze [--duration TIEMPO]` | Vuelve a mostrar más tarde el recordatorio en pantalla. Sin duración, usa el retraso configurado. |
 | `argvus-wellness skip` | Omite el recordatorio en pantalla. |
-| `argvus-wellness pause [--duration TIEMPO]` | Detiene los recordatorios hasta `resume`, o durante un tiempo. |
+| `argvus-wellness pause [--duration TIEMPO \| --toggle]` | Detiene los recordatorios hasta `resume`, o durante un tiempo. Con `--toggle`, pausa los recordatorios en marcha o los reanuda si están en pausa; un servicio detenido solo se inicia, con recordatorios activos. No se puede combinar con `--duration`. |
 | `argvus-wellness resume` | Continúa después de una pausa. |
 | `argvus-wellness break start eye\|movement` | Inicia una pausa ahora. |
 | `argvus-wellness hydration add [ML]` | Registra agua. Sin cantidad, un vaso. |

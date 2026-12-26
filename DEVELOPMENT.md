@@ -21,7 +21,8 @@ crates/
   tui/      argvus-wellness-tui: Ratatui interface (app.rs state and keys,
             draw.rs rendering, rows.rs rows of each page)
   main/     argvus-wellness: the command (main.rs, commands.rs, duration.rs),
-            the choice of interface (interface.rs) and the launch (launch.rs)
+            the choice of interface (interface.rs), the launch (launch.rs)
+            and the taskbar indicator (taskbar.rs)
 packaging/
   archlinux/
     pkgbuilds/
@@ -36,6 +37,8 @@ hooks/        optional git hooks (see hooks/README.md)
 ```
 
 The binaries are `/usr/bin/argvus-wellness` (the command), `argvus-wellnessd` (the service) and `argvus-wellness-overlay` (the reminder card and the full-screen break). The last two are private and live in `/usr/lib/argvus-wellness/`.
+
+`taskbar.rs` prints the taskbar indicator for `status --taskbar`: one JSON line with `text`, `tooltip` and `class` (`running`, `reminder`, `paused` or `stopped`). With `--follow` it prints again only when the line changes, and it reads the service without starting it.
 
 ## Process model
 

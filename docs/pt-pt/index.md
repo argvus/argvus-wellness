@@ -91,6 +91,12 @@ Quando é iniciada fora de um terminal, por exemplo a partir do menu de aplicaç
 
 Com **Esperar durante o não incomodar** ativo (predefinido), os lembretes esperam enquanto o modo não incomodar estiver ligado. O ARGVUS Wellness só deteta o modo não incomodar no Dunst. Com outro servidor de notificações, assume que o modo não incomodar está desligado.
 
+## Ícone da barra de tarefas
+
+O ícone da barra de tarefas está desativado por predefinição. Ative-o em Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → ARGVUS Wellness (`/taskbar/icons/wellness_enabled`). A opção só aparece quando o pacote opcional `argvus-wellness` está instalado.
+
+O ícone usa as cores do tema: normal enquanto os lembretes estão ativos, destaque enquanto um lembrete está no ecrã, cor de pausa quando em pausa e discreta quando o serviço está parado. A sugestão mostra o próximo lembrete e a hora, o lembrete no ecrã (ou o estado de pausa ou paragem) e a água de hoje. O clique com o botão esquerdo abre o ARGVUS Wellness na interface escolhida. O clique com o botão direito pausa ou retoma os lembretes e inicia o serviço quando está parado. Ler o estado para o ícone nunca inicia o serviço.
+
 ## Iniciar com a sessão
 
 O arranque automático vem desligado por predefinição. Na primeira vez que uma interface abre, pergunta: **Iniciar os lembretes com a sua sessão?** Escolha **Agora não** para o manter desligado.
@@ -128,11 +134,11 @@ As durações escrevem-se, por exemplo, como `90s`, `25m` ou `1h30m`. A mais lon
 
 | Comando | Finalidade |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | Temporizadores e água de hoje. Não inicia o serviço. |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | Temporizadores e água de hoje. Não inicia o serviço. Com `--taskbar`, uma linha JSON com `text`, `tooltip` e `class` (`running`, `reminder`, `paused` ou `stopped`) para o ícone da barra; não pode ser combinado com `--json`. |
 | `argvus-wellness done` | Marca como feito o lembrete no ecrã. Na água, regista um copo. |
 | `argvus-wellness snooze [--duration TEMPO]` | Volta a mostrar o lembrete no ecrã mais tarde. Sem duração, usa o atraso definido. |
 | `argvus-wellness skip` | Ignora o lembrete no ecrã. |
-| `argvus-wellness pause [--duration TEMPO]` | Interrompe os lembretes até `resume`, ou durante um tempo. |
+| `argvus-wellness pause [--duration TEMPO \| --toggle]` | Interrompe os lembretes até `resume`, ou durante um tempo. Com `--toggle`, pausa os lembretes em curso ou retoma-os se estiverem em pausa; um serviço parado só é iniciado, com os lembretes ativos. Não pode ser combinado com `--duration`. |
 | `argvus-wellness resume` | Continua depois de uma pausa. |
 | `argvus-wellness break start eye\|movement` | Inicia uma pausa agora. |
 | `argvus-wellness hydration add [ML]` | Regista água. Sem quantidade, um copo. |

@@ -91,6 +91,12 @@ argvus-wellness status     # 今天的计时器和饮水量
 
 启用 **勿扰期间等待**（默认）时，只要勿扰模式处于开启状态，提醒就会等待。ARGVUS Wellness 只能在 Dunst 中检测勿扰模式。如果使用其他通知服务器，它会假定勿扰模式已关闭。
 
+## 任务栏图标
+
+任务栏图标默认关闭。请在 Control Center → 外观 → 任务栏 → 图标 → 可选模块 → ARGVUS Wellness（`/taskbar/icons/wellness_enabled`）中启用。该选项仅在安装了可选包 `argvus-wellness` 时出现。
+
+图标颜色取自主题：提醒运行时为普通颜色，屏幕上有提醒时为强调色，暂停时为暂停颜色，服务停止时为淡化颜色。提示信息显示下一次提醒及其时间、屏幕上的提醒（或暂停、停止状态）以及今天的饮水量。左键在所选界面中打开 ARGVUS Wellness。右键暂停或继续提醒；服务停止时，右键会启动服务。为图标读取状态不会启动服务。
+
 ## 随会话启动
 
 自动启动默认关闭。首次打开界面时，它会询问：**要随会话启动提醒吗？** 选择 **暂不** 即可保持关闭。
@@ -128,11 +134,11 @@ argvus-wellness status     # 今天的计时器和饮水量
 
 | 命令 | 用途 |
 |---|---|
-| `argvus-wellness status [--json] [--follow]` | 今天的计时器和饮水量。不会启动服务。 |
+| `argvus-wellness status [--json \| --taskbar] [--follow]` | 今天的计时器和饮水量。不会启动服务。使用 `--taskbar` 时，输出一行用于任务栏图标的 JSON，包含 `text`、`tooltip` 和 `class`（`running`、`reminder`、`paused` 或 `stopped`）；不能与 `--json` 同时使用。 |
 | `argvus-wellness done` | 将屏幕上的提醒标记为已完成。对于饮水，记录一杯水。 |
 | `argvus-wellness snooze [--duration 时长]` | 稍后再次显示屏幕上的提醒。不指定时长则使用设定的推迟时间。 |
 | `argvus-wellness skip` | 跳过屏幕上的提醒。 |
-| `argvus-wellness pause [--duration 时长]` | 暂停提醒，直到 `resume`，或持续一段时间。 |
+| `argvus-wellness pause [--duration 时长 \| --toggle]` | 暂停提醒，直到 `resume`，或持续一段时间。使用 `--toggle` 时，暂停正在进行的提醒，或在已暂停时继续；已停止的服务只会启动，并保持提醒开启。不能与 `--duration` 同时使用。 |
 | `argvus-wellness resume` | 暂停后继续。 |
 | `argvus-wellness break start eye\|movement` | 立即开始一次休息。 |
 | `argvus-wellness hydration add [ML]` | 记录饮水量。不指定水量时记录一杯。 |
