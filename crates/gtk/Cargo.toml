@@ -1,0 +1,31 @@
+[package]
+name = "argvus-wellness-gtk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "GTK 4 window and reminder overlay of ARGVUS Wellness"
+repository.workspace = true
+
+[lib]
+name = "argvus_wellness_gtk"
+path = "src/lib.rs"
+
+# Private executable started by the service for each reminder; it exits when
+# the reminder is resolved, so no GTK process stays resident.
+[[bin]]
+name = "argvus-wellness-overlay"
+path = "src/bin/overlay.rs"
+
+[dependencies]
+argvus-theme.workspace = true
+argvus-theme-selector.workspace = true
+argvus-wellness-client.workspace = true
+argvus-wellness-core.workspace = true
+argvus-wellness-ipc.workspace = true
+env_logger.workspace = true
+gtk.workspace = true
+gtk4-layer-shell.workspace = true
+log.workspace = true
+ratatui.workspace = true

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.argvus.Wellness</id>
+  <name>ARGVUS Wellness</name>
+  <summary>Private reminders for eye breaks, water and movement</summary>
+  <summary xml:lang="ar">تذكيرات خاصة لإراحة العين وشرب الماء والحركة</summary>
+  <summary xml:lang="bn-BD">চোখের বিশ্রাম, পানি ও নড়াচড়ার ব্যক্তিগত রিমাইন্ডার</summary>
+  <summary xml:lang="de">Private Erinnerungen an Augenpausen, Wasser und Bewegung</summary>
+  <summary xml:lang="es">Recordatorios privados para descansar la vista, beber agua y moverse</summary>
+  <summary xml:lang="fr">Rappels privés pour reposer les yeux, boire et bouger</summary>
+  <summary xml:lang="hi">आँखों के आराम, पानी और गतिविधि के निजी रिमाइंडर</summary>
+  <summary xml:lang="id">Pengingat pribadi untuk istirahat mata, minum air, dan bergerak</summary>
+  <summary xml:lang="it">Promemoria privati per riposare gli occhi, bere e muoversi</summary>
+  <summary xml:lang="ja">目の休憩、水分補給、運動のためのプライベートなリマインダー</summary>
+  <summary xml:lang="ko">눈 휴식, 물, 움직임을 위한 개인 알림</summary>
+  <summary xml:lang="pt-BR">Lembretes privados para descansar os olhos, beber água e se movimentar</summary>
+  <summary xml:lang="pt">Lembretes privados para descansar os olhos, beber água e se mexer</summary>
+  <summary xml:lang="ru">Личные напоминания об отдыхе для глаз, воде и движении</summary>
+  <summary xml:lang="tr">Göz molası, su ve hareket için özel hatırlatmalar</summary>
+  <summary xml:lang="ur">آنکھوں کے آرام، پانی اور حرکت کی نجی یاد دہانیاں</summary>
+  <summary xml:lang="vi">Lời nhắc riêng tư để nghỉ mắt, uống nước và vận động</summary>
+  <summary xml:lang="zh-CN">护眼休息、饮水和活动的私密提醒</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="org.argvus">
+    <name>ARGVUS</name>
+  </developer>
+  <description>
+    <p>Reminds you to rest your eyes, drink water and move, with a window, a terminal interface and a command line.</p>
+    <p>Everything stays on your computer: there is no account, no network access and no telemetry.</p>
+  </description>
+  <launchable type="desktop-id">org.argvus.Wellness.desktop</launchable>
+  <url type="homepage">https://github.com/argvus/argvus-wellness</url>
+  <provides>
+    <binary>argvus-wellness</binary>
+    <dbus type="user">org.argvus.Wellness1</dbus>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-26"/>
+  </releases>
+</component>

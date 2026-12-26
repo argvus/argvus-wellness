@@ -1,0 +1,19 @@
+[package]
+name = "argvus-wellness-ipc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "D-Bus contract between the ARGVUS Wellness service and its interfaces"
+repository.workspace = true
+
+[lib]
+name = "argvus_wellness_ipc"
+path = "src/lib.rs"
+
+[dependencies]
+argvus-wellness-core.workspace = true
+serde.workspace = true
+zbus.workspace = true
+zvariant.workspace = true

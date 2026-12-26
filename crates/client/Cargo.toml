@@ -1,0 +1,22 @@
+[package]
+name = "argvus-wellness-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Interface-independent client logic of ARGVUS Wellness, shared by the window, the overlay, the TUI and the command line"
+repository.workspace = true
+
+[lib]
+name = "argvus_wellness_client"
+path = "src/lib.rs"
+
+[dependencies]
+argvus-time-core.workspace = true
+argvus-wellness-core.workspace = true
+argvus-wellness-ipc.workspace = true
+chrono.workspace = true
+log.workspace = true
+thiserror.workspace = true
+zbus.workspace = true

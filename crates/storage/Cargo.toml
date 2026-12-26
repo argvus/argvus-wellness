@@ -1,0 +1,22 @@
+[package]
+name = "argvus-wellness-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "SQLite history of ARGVUS Wellness; only the service opens it"
+repository.workspace = true
+
+[lib]
+name = "argvus_wellness_storage"
+path = "src/lib.rs"
+
+[dependencies]
+argvus-wellness-core.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,22 @@
+[package]
+name = "argvus-wellness-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Terminal interface of ARGVUS Wellness"
+repository.workspace = true
+
+[lib]
+name = "argvus_wellness_tui"
+path = "src/lib.rs"
+
+[dependencies]
+argvus-theme.workspace = true
+argvus-tui.workspace = true
+argvus-wellness-client.workspace = true
+argvus-wellness-core.workspace = true
+argvus-wellness-ipc.workspace = true
+crossterm.workspace = true
+ratatui.workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "argvus-wellness-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Background service of ARGVUS Wellness: schedule, history and reminders"
+repository.workspace = true
+
+# Private executable: the package installs it in /usr/lib/argvus-wellness and
+# systemd (or D-Bus activation) starts it. Users never call it directly.
+[[bin]]
+name = "argvus-wellnessd"
+path = "src/main.rs"
+
+[dependencies]
+argvus-wellness-core.workspace = true
+argvus-wellness-ipc.workspace = true
+argvus-wellness-storage.workspace = true
+chrono.workspace = true
+env_logger.workspace = true
+log.workspace = true
+signal-hook.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+zbus.workspace = true
+zvariant.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

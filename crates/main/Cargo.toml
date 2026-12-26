@@ -1,0 +1,34 @@
+[package]
+name = "argvus-wellness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+
+[[bin]]
+name = "argvus-wellness"
+path = "src/main.rs"
+
+[features]
+default = ["gui"]
+# The GTK window. Without it the command and the TUI link no GTK library:
+# `cargo build -p argvus-wellness --no-default-features`.
+gui = ["dep:argvus-wellness-gtk"]
+
+[dependencies]
+argvus-wellness-gtk = { workspace = true, optional = true }
+argvus-single-instance.workspace = true
+argvus-wellness-client.workspace = true
+argvus-wellness-core.workspace = true
+argvus-wellness-ipc.workspace = true
+argvus-wellness-tui.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+env_logger.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true

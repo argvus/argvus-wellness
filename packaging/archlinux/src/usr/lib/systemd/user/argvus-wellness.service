@@ -1,0 +1,20 @@
+[Unit]
+Description=ARGVUS Wellness (reminders for eye breaks, water and movement)
+Documentation=https://github.com/argvus/argvus-wellness
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# Ready once org.argvus.Wellness1 is on the session bus. D-Bus activation also
+# starts this unit when a client calls the service, even if it is not enabled.
+Type=dbus
+BusName=org.argvus.Wellness1
+ExecStart=/usr/lib/argvus-wellness/argvus-wellnessd
+Restart=on-failure
+RestartSec=5
+# The service needs no network: only the session bus, the display and its files.
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+# "Start with the session" in the settings enables the unit.
+WantedBy=graphical-session.target

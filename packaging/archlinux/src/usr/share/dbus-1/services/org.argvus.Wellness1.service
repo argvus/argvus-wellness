@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.argvus.Wellness1
+Exec=/usr/lib/argvus-wellness/argvus-wellnessd
+SystemdService=argvus-wellness.service
