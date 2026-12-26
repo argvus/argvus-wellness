@@ -2,6 +2,7 @@
 //! stderr.
 
 use crate::launch::report;
+use crate::taskbar;
 use crate::{BreakCommand, Cli, Command, HydrationCommand};
 use argvus_wellness_client::{ClientError, ServiceClient, format};
 use argvus_wellness_core::phrases;
@@ -18,7 +19,7 @@ const USAGE: u8 = 2;
 const UNAVAILABLE: u8 = 3;
 const NOT_APPLICABLE: u8 = 4;
 
-enum Failure {
+pub enum Failure {
   Client(ClientError),
   /// `status` found no service, and starting it is not its job.
   NotRunning,
@@ -78,7 +79,19 @@ fn execute(command: Command, texts: &Texts) -> Result<(), Failure> {
       std::io::stdout().write_all(&script)?;
       return Ok(());
     }
-    Command::Status { json, follow } => return status(json, follow, texts),
+    Command::Status {
+      taskbar: true,
+      follow,
+      ..
+    } => {
+      return if follow {
+        taskbar::follow(texts)
+      } else {
+        taskbar::print(texts)
+      };
+    }
+    Command::Status { json, follow, .. } => return status(json, follow, texts),
+    Command::Pause { toggle: true, .. } => return toggle_pause(),
     _ => {}
   }
   let service = ServiceClient::connect()?;
@@ -98,9 +111,22 @@ fn execute(command: Command, texts: &Texts) -> Result<(), Failure> {
     Command::Done => service.complete(&reminder(&service)?)?,
     Command::Skip => service.skip(&reminder(&service)?)?,
     Command::Snooze { duration } => service.snooze(&reminder(&service)?, seconds(duration))?,
-    Command::Pause { duration } => service.pause(seconds(duration))?,
+    Command::Pause { duration, .. } => service.pause(seconds(duration))?,
     Command::Resume => service.resume()?,
     Command::Status { .. } | Command::Completions { .. } => {}
+  }
+  Ok(())
+}
+
+/// Pauses or continues. A service that was stopped is started with reminders
+/// running, because the user asked for a change from "stopped".
+fn toggle_pause() -> Result<(), Failure> {
+  let was_running = ServiceClient::is_running()?;
+  let service = ServiceClient::connect()?;
+  if was_running && !service.status()?.is_paused {
+    service.pause(0)?;
+  } else {
+    service.resume()?;
   }
   Ok(())
 }
@@ -185,7 +211,7 @@ fn status(json: bool, follow: bool, texts: &Texts) -> Result<(), Failure> {
   result
 }
 
-fn print_json(value: &impl Serialize, is_pretty: bool) -> Result<(), Failure> {
+pub fn print_json(value: &impl Serialize, is_pretty: bool) -> Result<(), Failure> {
   let text = if is_pretty {
     serde_json::to_string_pretty(value)
   } else {

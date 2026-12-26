@@ -123,7 +123,8 @@ pub fn water_entry_time(entry: &WaterEntry) -> String {
   clock_time(entry.at_unix_ms)
 }
 
-fn clock_time(unix_ms: i64) -> String {
+/// The local time of day, as `14:05`.
+pub fn clock_time(unix_ms: i64) -> String {
   DateTime::from_timestamp_millis(unix_ms)
     .map(|instant| instant.with_timezone(&Local).format("%H:%M").to_string())
     .unwrap_or_default()

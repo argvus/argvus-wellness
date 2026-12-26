@@ -144,8 +144,20 @@ impl ServiceClient {
     Ok(())
   }
 
-  /// Calls `on_owner` with whether the service runs, now and whenever that
-  /// changes, until it returns `false` or the connection closes.
+  /// Calls `on_status` with every change, but not with the current status.
+  /// Unlike [`Self::watch`], this never starts the service.
+  pub fn watch_changes(&self, mut on_status: impl FnMut(Status) -> bool) -> Result<()> {
+    for signal in self.proxy.receive_status_changed()? {
+      if !on_status(signal.args()?.status) {
+        break;
+      }
+    }
+    Ok(())
+  }
+
+  /// Calls `on_owner` with whether the service runs whenever that changes. The
+  /// state at the start may not be reported; see [`Self::is_running`]. Ends when
+  /// it returns `false` or the connection closes.
   pub fn watch_owner(&self, mut on_owner: impl FnMut(bool) -> bool) -> Result<()> {
     for owner in self.proxy.inner().receive_owner_changed()? {
       if !on_owner(owner.is_some()) {

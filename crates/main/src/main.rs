@@ -4,6 +4,7 @@ mod commands;
 mod duration;
 mod interface;
 mod launch;
+mod taskbar;
 
 use argvus_wellness_core::model::Module;
 use clap::{Parser, Subcommand, ValueEnum};
@@ -37,6 +38,9 @@ enum Command {
     /// Print the status as JSON.
     #[arg(long)]
     json: bool,
+    /// Print the icon, tooltip and class of the ARGVUS taskbar indicator as JSON.
+    #[arg(long, conflicts_with = "json")]
+    taskbar: bool,
     /// Keep running and print the status again after every change.
     #[arg(long)]
     follow: bool,
@@ -66,6 +70,9 @@ enum Command {
     /// Such as 30m or 2h.
     #[arg(long, value_parser = duration::parse)]
     duration: Option<Duration>,
+    /// Pause, or continue when already paused. A stopped service only starts.
+    #[arg(long, conflicts_with = "duration")]
+    toggle: bool,
   },
   /// Continue after a pause.
   Resume,
