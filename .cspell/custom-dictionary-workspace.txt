@@ -79,3 +79,8 @@ prelight
 wellnessd
 zbus
 zvariant
+awel
+dbus
+dunst
+dunstproject
+logind
