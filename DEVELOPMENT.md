@@ -222,6 +222,18 @@ The workflow can also be started by hand with an existing `v*` tag in its `tag` 
 
 CI (`.github/workflows/ci.yml`) lints both PKGBUILDs and the built package with `namcap`, and runs the cspell spell check (`cspell.json`).
 
+## GitLab CI
+
+`.gitlab-ci.yml` includes `ci/gitlab/arch-package.yml` from the GitLab project `orbitbits/packaging` (branch `main`). It sets only the inputs that differ from the defaults, such as `pkgbuild_dir` and `validate_command`.
+
+- Merge request: `validate` runs `validate_command` as an unprivileged user, and `spellcheck` runs cspell on the changed files.
+- Push to the default branch: the same two jobs are manual, to save GitLab compute minutes.
+- Tag `v*`: `package` runs `make validate`, builds the Arch package, writes `SHA256SUMS` and keeps the artifact for one day. `release` creates the GitLab release. `publish` asks `orbitbits/packaging` to publish the package.
+
+If the PKGBUILD names ARGVUS sources as GitHub archives, `package` creates them from the GitLab clones with `git archive`, so the PKGBUILD does not change. No secret is needed: `publish` uses `CI_JOB_TOKEN`.
+
+GitLab and GitHub are independent. Push a tag to each platform to release there. Each platform builds its own copy, so the files of one version can differ. Configure only one of the two repositories as a package source.
+
 ## Troubleshooting
 
 - **No reminder appears**: run `argvus-wellness status`. It does not start the service. To check the service, run `systemctl --user status argvus-wellness.service`.
