@@ -143,7 +143,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-config"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-i18n-core",
  "argvus-loading-theme-core",
@@ -158,21 +158,21 @@ dependencies = [
 
 [[package]]
 name = "argvus-i18n-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "argvus-loading-theme-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-theme-core",
 ]
 
 [[package]]
 name = "argvus-single-instance"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libc",
  "serde_json",
@@ -180,7 +180,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-theme"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-theme-core",
  "ratatui",
@@ -191,7 +191,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-theme-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-theme-selector"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-config",
  "argvus-i18n-core",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-time-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -231,7 +231,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-tui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-i18n-core",
  "argvus-theme",
@@ -249,7 +249,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-single-instance",
  "argvus-wellness-client",
@@ -267,7 +267,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-client"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-time-core",
  "argvus-wellness-core",
@@ -280,7 +280,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-i18n-core",
  "argvus-time-core",
@@ -297,7 +297,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-daemon"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-wellness-core",
  "argvus-wellness-ipc",
@@ -315,7 +315,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-gtk"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-theme",
  "argvus-theme-selector",
@@ -331,7 +331,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-ipc"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-wellness-core",
  "serde",
@@ -341,7 +341,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-storage"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-wellness-core",
  "chrono",
@@ -352,7 +352,7 @@ dependencies = [
 
 [[package]]
 name = "argvus-wellness-tui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argvus-theme",
  "argvus-tui",

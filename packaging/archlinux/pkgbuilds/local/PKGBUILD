@@ -1,6 +1,6 @@
 # Maintainer: William C. Canin
 pkgname=argvus-wellness
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="ARGVUS Wellness: private, local reminders for eye breaks, water and movement"
 arch=('x86_64')
